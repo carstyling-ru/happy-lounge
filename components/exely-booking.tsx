@@ -8,6 +8,7 @@ import {
   EXELY_SCRIPT_ID,
   getBatumiBookingHref,
   getExelyBootstrapScript,
+  isExelySearchFormReady,
   type BookingLanguage,
 } from "@/lib/exely-booking"
 import styles from "./happy-lounge-landing.module.css"
@@ -51,10 +52,27 @@ export function ExelySearchForm({ language }: { language: BookingLanguage }) {
     if (!container) return
 
     let frame: HTMLIFrameElement | null = null
-    const timeout = window.setTimeout(() => setStatus("error"), 25000)
-    const onLoad = () => {
+    const finish = () => {
       window.clearTimeout(timeout)
+      window.clearInterval(poll)
       setStatus("ready")
+    }
+    const checkFrame = () => {
+      if (!frame) return
+      try {
+        if (isExelySearchFormReady(frame.contentDocument)) finish()
+      } catch {
+        // A future cross-origin form cannot be inspected from the parent page.
+      }
+    }
+    const timeout = window.setTimeout(() => {
+      window.clearInterval(poll)
+      setStatus("error")
+    }, 25000)
+    const poll = window.setInterval(checkFrame, 250)
+    const onLoad = () => {
+      checkFrame()
+      if (frame && !frame.contentDocument && frame.src && frame.src !== "about:blank") finish()
     }
     const observeFrame = () => {
       const nextFrame = container.querySelector("iframe")
@@ -62,6 +80,7 @@ export function ExelySearchForm({ language }: { language: BookingLanguage }) {
       frame?.removeEventListener("load", onLoad)
       frame = nextFrame
       frame.addEventListener("load", onLoad)
+      checkFrame()
     }
     const observer = new MutationObserver(observeFrame)
     observer.observe(container, { childList: true, subtree: true })
@@ -79,6 +98,7 @@ export function ExelySearchForm({ language }: { language: BookingLanguage }) {
       observer.disconnect()
       frame?.removeEventListener("load", onLoad)
       window.clearTimeout(timeout)
+      window.clearInterval(poll)
     }
   }, [language])
 

@@ -8,7 +8,18 @@ import {
   getBatumiBookingHref,
   getExelyBootstrapScript,
   getExelyPreloadScript,
+  isExelySearchFormReady,
 } from "../lib/exely-booking.ts"
+
+test("search form is ready only when both date controls are present", () => {
+  const documentWith = (...selectors) => ({
+    querySelector(selector) { return selectors.includes(selector) ? {} : null },
+  })
+  assert.equal(isExelySearchFormReady(null), false)
+  assert.equal(isExelySearchFormReady(documentWith()), false)
+  assert.equal(isExelySearchFormReady(documentWith(".sfl-arrival-date-control")), false)
+  assert.equal(isExelySearchFormReady(documentWith(".sfl-arrival-date-control", ".sfl-departure-date-control")), true)
+})
 
 function loaderEnvironment(language, script = getExelyBootstrapScript(language), search = "") {
   const scripts = []

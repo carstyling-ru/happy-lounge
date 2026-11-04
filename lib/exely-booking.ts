@@ -4,6 +4,13 @@ export const EXELY_CONTEXT = "BE-INT-happy-lounge_2026-10-26"
 export const EXELY_SCRIPT_ID = "exely-batumi-bootstrap"
 export const EXELY_PRELOAD_SCRIPT_ID = "exely-batumi-preload"
 
+export function isExelySearchFormReady(document: Pick<Document, "querySelector"> | null) {
+  return Boolean(
+    document?.querySelector(".sfl-arrival-date-control") &&
+    document.querySelector(".sfl-departure-date-control"),
+  )
+}
+
 const loaderHosts = ["ge-ibe.hopenapi.com", "ibe.hopenapi.com", "ibe.behopenapi.com"]
 const loaderUrl = `https://${loaderHosts[0]}/integration/loader.js`
 
