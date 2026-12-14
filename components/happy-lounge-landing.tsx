@@ -22,6 +22,8 @@ import {
 } from "lucide-react"
 
 import styles from "./happy-lounge-landing.module.css"
+import Link from "next/link"
+import { policyLabels, policySlugs } from "@/lib/hotel-policies"
 import { batumiContent, batumiReviewsUrl, batumiGallery, batumiMapsUrl, batumiMapsEmbedUrl } from "./batumi-content"
 import { BATUMI_REVIEW_MAX_SCORE, batumiReviews } from "@/lib/batumi-reviews"
 import { ExelyBookingLink, ExelySearchForm } from "./exely-booking"
@@ -1325,6 +1327,9 @@ export function HappyLoungeLanding() {
               </a>
             ))}
           </footer>
+          <nav className={styles.legalLinks} aria-label={language === "ru" ? "Документы" : language === "ka" ? "დოკუმენტები" : "Legal documents"}>
+            {policySlugs.map((slug) => <Link key={slug} href={`/legal/${slug}/${language}/?city=${city}`}>{policyLabels[language][slug]}</Link>)}
+          </nav>
         </section>
       </div>
 

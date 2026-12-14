@@ -1,0 +1,17 @@
+.page { min-height: 100vh; padding: 32px 24px 64px; background: #f3f3f4; color: #303743; font-family: var(--font-manrope), sans-serif; }
+.content { max-width: 860px; margin: 0 auto; }
+.brand { display: inline-block; margin-bottom: 24px; font-size: 22px; color: #303743; font-family: var(--font-brand), sans-serif; text-decoration: none; }
+.brand strong { font-weight: 900; }
+.brand span { font-weight: 200; }
+.navigation { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding-bottom: 28px; border-bottom: 1px solid #d6dae0; }
+.back { display: inline-flex; align-items: center; gap: 8px; }
+.navigation a, .footer a { color: #1d67bc; text-underline-offset: 4px; }
+.languages { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; }
+.languages [aria-current="page"] { color: #303743; font-weight: 800; }
+.article { padding: 36px 0; overflow-wrap: anywhere; }
+.article h1 { margin: 0 0 16px; font-size: 28px; line-height: 1.4; font-weight: 800; }
+.company { margin: 0 0 32px; color: #566273; font-size: 14px; }
+.article h2 { margin: 28px 0 10px; font-size: 18px; line-height: 1.6; font-weight: 800; }
+.article p { margin: 0 0 20px; font-size: 16px; line-height: 1.85; }
+.footer { display: flex; flex-wrap: wrap; gap: 16px 24px; padding-top: 24px; border-top: 1px solid #d6dae0; font-size: 14px; }
+@media (max-width: 540px) { .page { padding: 24px 20px 48px; } .article h1 { font-size: 23px; } .navigation { align-items: flex-start; flex-direction: column; } }

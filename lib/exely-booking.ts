@@ -47,6 +47,7 @@ export function getExelyPreloadScript() {
 
   // Fetch the runtime before React, but queue embedding only after its container exists.
   return `(function(){
+    if(/\\/legal\\//.test(window.location.pathname))return;
     if(new URLSearchParams(window.location.search).get("city")!=="batumi")return;
     var d=window.document,h=d.getElementsByTagName("head")[0];
     ${JSON.stringify(hints)}.forEach(function(hint,index){

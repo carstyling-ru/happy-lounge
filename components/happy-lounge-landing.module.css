@@ -128,6 +128,22 @@
   margin-top: 28px;
 }
 
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 24px;
+  margin: 32px auto 0;
+  padding: 24px 0 0;
+  border-top: 1px solid #e0e3e7;
+  max-width: 980px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.legalLinks a { color: #566273; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.legalLinks a:hover { color: #1d67bc; }
+
 .socialLink {
   width: 52px;
   height: 52px;

@@ -21,7 +21,7 @@ test("search form is ready only when both date controls are present", () => {
   assert.equal(isExelySearchFormReady(documentWith(".sfl-arrival-date-control", ".sfl-departure-date-control")), true)
 })
 
-function loaderEnvironment(language, script = getExelyBootstrapScript(language), search = "") {
+function loaderEnvironment(language, script = getExelyBootstrapScript(language), search = "", pathname = "/") {
   const scripts = []
   const links = []
   const head = {
@@ -33,10 +33,16 @@ function loaderEnvironment(language, script = getExelyBootstrapScript(language),
     getElementById(id) { return [...links, ...scripts].find((element) => element.id === id) },
     createElement(tag) { return { tagName: tag.toUpperCase() } },
   }
-  const window = { document, location: { search } }
+  const window = { document, location: { search, pathname } }
   runInNewContext(script, { window, URLSearchParams })
   return { window, scripts, links }
 }
+
+test("legal pages do not load booking scripts even when returning to Batumi", () => {
+  const { scripts, links } = loaderEnvironment("ru", getExelyPreloadScript(), "?city=batumi", "/happy-lounge/legal/privacy-policy/ru/")
+  assert.equal(scripts.length, 0)
+  assert.equal(links.length, 0)
+})
 
 for (const search of ["", "?city=tbilisi&lang=ru", "?city=other"]) {
   test(`early loader does not contact Exely on a non-Batumi page: ${search}`, () => {
