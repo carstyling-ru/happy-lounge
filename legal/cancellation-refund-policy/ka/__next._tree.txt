@@ -1,0 +1,6 @@
+:HL["/happy-lounge/_next/static/media/86f65e8637cc94e3-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/happy-lounge/_next/static/media/8760c4774489e4ba-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/happy-lounge/_next/static/media/904be59b21bd51cb-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/happy-lounge/_next/static/css/0d2c95b7c73afa77.css","style"]
+:HL["/happy-lounge/_next/static/css/f103673064efaddb.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"legal","param":null,"prefetchHints":0,"slots":{"children":{"name":"document","param":{"type":"d","key":"cancellation-refund-policy","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"language","param":{"type":"d","key":"ka","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}},"staleTime":300,"buildId":"G3Dlrdq7uA1VUnG6T51xJ"}
