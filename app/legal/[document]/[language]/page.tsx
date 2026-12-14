@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import policies from "@/lib/hotel-policies.json"
-import { policyLanguages, policySlugs, type PolicySlug, type PolicyLanguage } from "@/lib/hotel-policies"
+import { policyLanguages, policySlugs, policyEffectiveDate, policyEffectiveDateLabels, type PolicySlug, type PolicyLanguage } from "@/lib/hotel-policies"
 import { PolicyNavigation } from "@/components/policy-navigation"
 import styles from "@/components/policy-page.module.css"
 
@@ -28,6 +28,7 @@ export default async function PolicyPage({ params }: Props) {
         <PolicyNavigation slug={slug} language={language} />
         <article className={styles.article}>
           <h1>{policy.title}</h1>
+          {slug !== "accommodation-payment-information" && <p className={styles.effectiveDate}><time dateTime={policyEffectiveDate}>{policyEffectiveDateLabels[language]}</time></p>}
           <div className={styles.company}>Hotel Capsula LLC | ID 404774749</div>
           {policy.paragraphs.map((text, index) => {
             const numbered = text.match(/^(\d+\.\s+[^.]+\.)\s+(.+)$/)

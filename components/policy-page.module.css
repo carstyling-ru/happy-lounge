@@ -13,5 +13,6 @@
 .company { margin: 0 0 32px; color: #566273; font-size: 14px; }
 .article h2 { margin: 28px 0 10px; font-size: 18px; line-height: 1.6; font-weight: 800; }
 .article p { margin: 0 0 20px; font-size: 16px; line-height: 1.85; }
+.article .effectiveDate { margin-bottom: 12px; color: #566273; font-size: 14px; }
 .footer { display: flex; flex-wrap: wrap; gap: 16px 24px; padding-top: 24px; border-top: 1px solid #d6dae0; font-size: 14px; }
 @media (max-width: 540px) { .page { padding: 24px 20px 48px; } .article h1 { font-size: 23px; } .navigation { align-items: flex-start; flex-direction: column; } }
